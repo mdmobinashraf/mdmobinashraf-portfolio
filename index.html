@@ -37,7 +37,7 @@
   <section class="hero">
     <div class="hero-text">
       <p class="hello-pill"><span class="dot"></span> Hello, I'm a Founder &amp; Website Builder</p>
-      <h1>Md Mobin<br><span class="gradient-text">Ashraf</span></h1>
+      <h1>Md Mobin<br><span class="pink-text">Ashraf</span></h1>
       <p class="role-line">Founder · WordPress Developer · SEO &amp; Content Creator</p>
       <p class="lead">I build websites that rank on Google, load fast and earn readers' trust. I founded and run <strong>Shouters Planet</strong> and <strong>UniResultBihar</strong>, and I work across WordPress, Shopify e-commerce and digital marketing from Sitamarhi, Bihar.</p>
       <div class="hero-actions">
@@ -49,14 +49,14 @@
       </ul>
     </div>
     <div class="hero-visual">
-      <div class="photo-card">
+      <div class="photo-card"><p class="available-pill"><span class="dot"></span> Available for Work</p>
         <div class="monogram">MA</div>
         <p class="photo-name">Md Mobin Ashraf</p>
         <p class="photo-role">Sitamarhi, Bihar · India</p>
         <div class="stat-row">
-          <div class="stat"><strong>105+</strong><span>Articles Published</span></div>
-          <div class="stat"><strong>4</strong><span>Main Websites</span></div>
-          <div class="stat"><strong>6</strong><span>Content Categories</span></div>
+          <div class="stat"><strong data-count="105" data-suffix="+">105+</strong><span>Articles Published</span></div>
+          <div class="stat"><strong data-count="4">4</strong><span>Main Websites</span></div>
+          <div class="stat"><strong data-count="6">6</strong><span>Content Categories</span></div>
         </div>
       </div>
       <div class="float-badge badge-a">SEO</div>
@@ -162,6 +162,21 @@
     </div>
   </section>
 
+  <!-- TECH STACK -->
+  <section id="tech" class="section">
+    <div class="section-head">
+      <p class="kicker">Tools I Use</p>
+      <h2>Technology <span class="gradient-text">Stack</span></h2>
+      <p class="section-sub">The platforms and tools behind my websites.</p>
+    </div>
+    <ul class="tech-cloud">
+      <li>WordPress</li><li>Shopify</li><li>Rank Math SEO</li><li>Google Search Console</li>
+      <li>Google Analytics</li><li>LiteSpeed Cache</li><li>Hostinger</li><li>GitHub</li>
+      <li>Vercel</li><li>HTML &amp; CSS</li><li>Canva</li><li>MailPoet</li>
+      <li>Telegram</li><li>WhatsApp Channels</li><li>X / Twitter</li>
+    </ul>
+  </section>
+
   <!-- EXPERIENCE -->
   <section id="experience" class="section">
     <div class="section-head">
@@ -181,7 +196,14 @@
     <div class="contact-box">
       <h2>Let's Work Together</h2>
       <p>Need a fast WordPress site, SEO content that ranks, or help growing an online store? Write to me — I reply personally.</p>
-      <a class="btn btn-white-big" href="mailto:md.mobin4321@gmail.com">md.mobin4321@gmail.com</a>
+      <form class="contact-form" id="contactForm">
+        <input type="text" id="cfName" placeholder="Your name" required>
+        <input type="email" id="cfEmail" placeholder="Your email" required>
+        <input type="text" id="cfSubject" placeholder="Subject" class="full">
+        <textarea id="cfMessage" placeholder="Your message" rows="4" class="full" required></textarea>
+        <button type="submit" class="btn-white-big full">Send Message →</button>
+      </form>
+      <p class="contact-or">or write directly to <a href="mailto:md.mobin4321@gmail.com">md.mobin4321@gmail.com</a></p>
       <p class="contact-links">
         <a href="https://shoutersplanet.com" target="_blank" rel="noopener">Shouters Planet</a> ·
         <a href="https://uniresultbihar.com" target="_blank" rel="noopener">UniResultBihar</a> ·
@@ -195,6 +217,29 @@
 <footer>
   <p>© <span id="year">2026</span> Md Mobin Ashraf · Sitamarhi, Bihar, India · Built with ❤️ and deployed on Vercel</p>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<a href="#top" class="back-top" id="backTop" aria-label="Back to top">↑</a>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+// reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.card,.section-head,.contact-box,.coming-soon').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+// count-up stats
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; cio.unobserve(e.target);
+  const end = +e.target.dataset.count, suf = e.target.dataset.suffix || ''; let cur = 0;
+  const step = () => { cur += Math.max(1, Math.ceil(end/40)); if (cur >= end) cur = end; e.target.textContent = cur + suf; if (cur < end) requestAnimationFrame(step); };
+  step();
+}), {threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+// back to top
+const bt = document.getElementById('backTop');
+addEventListener('scroll', () => bt.classList.toggle('show', scrollY > 600), {passive:true});
+// contact form -> email
+document.getElementById('contactForm').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const n = cfName.value, em = cfEmail.value, su = cfSubject.value || 'Portfolio enquiry', m = cfMessage.value;
+  location.href = 'mailto:md.mobin4321@gmail.com?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(m + '\n\n— ' + n + ' (' + em + ')');
+});
+</script>
 </body>
 </html>
